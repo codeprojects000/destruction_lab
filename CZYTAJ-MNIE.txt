@@ -1,0 +1,59 @@
+﻿DESTRUCTION LAB
+Kod, AI i reszta
+
+URUCHOMIENIE
+1. Rozpakuj caly plik ZIP.
+2. Kliknij dwukrotnie URUCHOM.bat (Chrome albo Edge otworzy program w osobnym oknie).
+Dziala bez internetu i bez instalacji. Folder assets musi lezec obok pliku index.html.
+Pierwsze wczytanie trwa dluzej: program rozpakowuje tekstury i modele.
+Pierwszy start trwa najdluzej: karta graficzna kompiluje shadery, a na ekranie widac licznik.
+Jesli start sie nie uda, na ekranie pojawi sie tresc bledu.
+Jesli Windows pokaze ostrzezenie SmartScreen: Wiecej informacji > Uruchom mimo to.
+
+Laptop z dwiema kartami: w zakladce Grafika sprawdz nazwe karty. Jesli widac Intel lub AMD
+zamiast RTX: Ustawienia Windows > System > Ekran > Grafika > dodaj Chrome/Edge > Wysoka wydajnosc.
+
+SKROTY
+Enter  uruchom demo          Spacja  pauza / wznow       .  jeden krok
+R      przywroc              C       rezyser kamery      H  ukryj interfejs
+F      pelny ekran           M       dzwiek              1-5  scenariusze
+Delete usun zaznaczone       Shift+Delete  skrusz        Esc  wyjscie z trybu
+Mysz: lewy obrot, prawy (lub Shift) przesuwanie, kolko zblizenie. W A S D, Q E: lot kamery.
+
+POKAZY I EFEKTY
+Gotowe pokazy (lewy panel): Noc i burza, Meteoryt, Dzwig z kula, Trzesienie ziemi.
+Meteoryt i kula na dzwigu dzialaja tez jako narzedzia: wybierz je i kliknij w konstrukcje.
+B      ekstremalne zwolnienie w dowolnej chwili. Przy zawaleniu wlacza sie samo;
+       wylaczysz je w zakladce Film > Moment krytyczny. Tam tez: tempo i czas przelotu.
+Awarie pradu widac po zmroku (Grafika > Pora dnia). Dzwiek: Film > Dzwiek.
+W filmie 30 s mozesz wybrac przyczyne zawalenia (Film > Nagrywanie).
+Kula, meteoryt i wstrzasy maja sily dobrane pod widowisko, nie pod realizm.
+
+JAK TO DZIALA
+- Solver konstrukcji (wlasny): kazdy element nosny to wezel o 6 stopniach swobody, polaczenia
+  przenosza osiowo, scinanie, zginanie i skrecanie. Rownowaga liczona metoda gradientow
+  sprzezonych, po kazdej zmianie od nowa. Stal plynie plastycznie, beton peka krucho.
+- Bryly sztywne, kolizje, tarcie: Rapier 0.21 (WebAssembly, SIMD) w osobnym watku.
+- Grafika: Three.js 0.170 (WebGL 2) + wlasny potok HDR: skanowane materialy PBR, niebo HDRI,
+  cienie PCSS, AO, swiatlo odbite (SSGI), odbicia ekranowe, TAA, pyl objetosciowy, ACES,
+  glebia ostrosci, motion blur. Wgniecenia aut i rysy sa efektem wizualnym, nie zmieniaja fizyki.
+- Pojazdy, materialy, niebo i drzewa: wolne licencje, pelna lista w LICENCJE.txt.
+- Bryly budynkow miasta i dzwieki powstaja w kodzie.
+
+PROFILE GRAFICZNE (zakladka Grafika)
+Performance  plynna symulacja, tekstury 1K, 85% rozdzielczosci
+Ultra        najwyzsza jakosc w czasie rzeczywistym, tekstury 2K
+Cinematic    ujecia i filmy, obraz liczony w 135% rozdzielczosci; moze nie byc plynny na zywo
+Po zmianie z Performance na wyzszy profil uruchom program ponownie, aby wczytac tekstury 2K.
+Film 30 s renderuje sie klatka po klatce, wiec w pliku zawsze jest rowne 60 kl./s.
+
+WYDAJNOSC
+Program nie podaje gotowych wynikow. Zmierz je u siebie: Grafika > Benchmark 100-5000 elementow.
+Przy bardzo duzych zawaleniach fizyka moze liczyc sie wolniej niz w czasie rzeczywistym:
+symulacja wtedy zwalnia, a obraz pozostaje plynny. Pomaga profil Performance (mniej odlamkow).
+
+Symulator rozrywkowy. Uproszczona fizyka i materialy: nie sluzy do analiz inzynierskich.
+
+DLA PROGRAMISTOW (folder kod-zrodlowy, wymaga Node.js 20+)
+npm install, potem node build.mjs -> dist/index.html
+Licencje wszystkich materialow: LICENCJE.txt.
