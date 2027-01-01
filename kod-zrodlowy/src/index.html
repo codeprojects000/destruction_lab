@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>DESTRUCTION LAB</title><meta name="claude:search" content="Interaktywny symulator destrukcji 3D: wieżowiec, parking, most wantowy, hala i wieża stalowa zawalają się w wyniku obliczeń fizycznych. Usuwanie elementów, slow motion, mapa naprężeń, powtórki filmowe i benchmark. Ciemny interfejs laboratoryjny. 3D building demolition physics sandbox.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DESTRUCTION LAB – interaktywny symulator destrukcji 3D w przeglądarce. Pięć fikcyjnych konstrukcji, własny solver naprężeń, tryb laboratoryjny i filmowy. Kod, AI i reszta.">
+<style>/*CSS*/</style></head><body>
+<canvas id="gl" tabindex="0" aria-label="Widok 3D symulacji"></canvas>
+<div id="boot"><div class="bt"><h1>DESTRUCTION LAB</h1><p>Kod, AI i reszta</p><div class="bar"><i id="bootBar"></i></div><span id="bootMsg">Uruchamianie…</span></div></div>
+<div id="ui" hidden>
+<header><div class="brand"><b>DESTRUCTION LAB</b><span>Kod, AI i reszta</span></div><div id="title"></div><div class="hr"><button id="bSound" title="Dźwięk (M)">Dźwięk</button><button id="bHide" title="Ukryj interfejs (H)">Ukryj interfejs</button><button id="bFull" title="Pełny ekran (F)">Pełny ekran</button></div></header>
+<aside id="left"><section><h2>Scenariusze</h2><div id="scen"></div></section><section><h2>Gotowe pokazy</h2><div id="shows"></div></section><section><h2>Narzędzia</h2><div id="tools"></div><p id="toolHint"></p><label class="sl" id="pwRow"><span>Siła narzędzia</span><output></output><input type="range" id="pw" min="0.3" max="2" step="0.1" value="1"></label></section><section id="selBox" hidden><h2>Zaznaczenie</h2><dl id="selInfo"></dl><div class="row"><button id="sDel">Usuń</button><button id="sCrush">Skrusz</button></div><div class="row"><button id="sSim">Podobne</button><button id="sNone">Odznacz</button></div></section></aside>
+<aside id="right"><nav id="tabs"></nav><div id="panes"></div></aside>
+<footer><div id="transport"><button id="bDemo">Uruchom demo</button><button id="bPlay" title="Spacja"></button><button id="bStep" title="Krok (.)">Krok</button><button id="bReset" title="R">Przywróć</button><div id="speeds" role="group" aria-label="Tempo symulacji"></div><button id="bReplay">Powtórka</button><button id="bFilm">Nagraj film 30 s</button></div><div id="charts"></div><p id="disc">Symulator rozrywkowy. Uproszczona fizyka i materiały – nie służy do rzeczywistych analiz inżynierskich.</p></footer>
+</div>
+<div id="legend" hidden><b></b><i></i><div><span></span><span></span><span></span></div></div>
+<div id="toast" role="status"></div><button id="showUI" hidden>Pokaż interfejs (H)</button><div id="rec" hidden><i></i><span></span><button>Przerwij</button></div>
+<dialog id="dlg"></dialog>
+<script>/*WORKER*/</script><script>/*APP*/</script></body></html>
